@@ -1,0 +1,32 @@
+{
+  "months": 516,
+  "test_forecasts": 48,
+  "horizon": 12,
+  "chosen": "seasonal_drift",
+  "models": {
+    "seasonal_naive": {
+      "selection_mae": 1.569,
+      "test_mae": 1.489,
+      "test_mase": 1.429
+    },
+    "seasonal_drift": {
+      "selection_mae": 0.422,
+      "test_mae": 0.701,
+      "test_mase": 0.673
+    },
+    "holt_winters": {
+      "selection_mae": 0.469,
+      "test_mae": 0.483,
+      "test_mase": 0.464
+    },
+    "ridge_lags": {
+      "selection_mae": 0.45,
+      "test_mae": 0.492,
+      "test_mase": 0.472
+    }
+  },
+  "interval_target": 0.9,
+  "coverage_fixed_range": 0.715,
+  "coverage_refreshed_range": 0.877,
+  "refreshed_forecasts": 48
+}
