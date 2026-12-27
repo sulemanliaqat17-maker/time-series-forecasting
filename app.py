@@ -1,10 +1,11 @@
+import json
+
 import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-from forecasting.backtest import conformal_width, walk_forward
-from forecasting.models import MODELS
+from precompute import FILE
 from run import H, series
 
 st.set_page_config(page_title="Time-Series Forecasting", page_icon="📈")
@@ -12,15 +13,7 @@ NAMES = {"holt_winters": "Holt-Winters", "ridge_lags": "Ridge regression on past
          "seasonal_drift": "Last year plus average growth", "seasonal_naive": "Repeat last year"}
 
 data = st.cache_data(series)()
-
-
-@st.cache_data(show_spinner="Testing the model on earlier years...")
-def predict(name, origin):
-    """Uses only months before `origin`, both for the forecast and for the width of its range."""
-    y = data.to_numpy()[:origin]
-    errors, _ = walk_forward(y, MODELS[name], len(y) - H - 19 * 3)
-    return MODELS[name](y, H), conformal_width(errors)
-
+saved = st.cache_data(lambda: json.loads(FILE.read_text()))()  # made by precompute.py
 
 st.title("Forecast the next 12 months")
 st.write("Choose a moment in the past. The model sees only the data before it, then you see what really happened.")
@@ -28,7 +21,7 @@ left, right = st.columns(2)
 name = left.selectbox("Model", NAMES, format_func=NAMES.get)
 year = right.slider("Forecast the year", 1975, 2001, 2001)
 origin = data.index.get_loc(pd.Timestamp(year, 1, 1))
-forecast, width = predict(name, origin)
+forecast, width = (np.array(saved[f"{name}/{year}"][k]) for k in ("forecast", "width"))
 real = data.iloc[origin:origin + H]
 
 past = data.iloc[origin - 36:origin + H].rename("value").rename_axis("month").reset_index()

@@ -52,6 +52,7 @@ I added the refreshed version after seeing the first one fail, so treat 87.7% as
 pip install -r requirements.txt
 python run.py
 streamlit run app.py         # interactive demo
+python precompute.py         # only after changing a model: refreshes the demo's saved forecasts
 pytest -q
 ```
 
