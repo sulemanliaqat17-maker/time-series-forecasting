@@ -10,6 +10,8 @@ The data is 43 years of monthly CO2 measurements from Mauna Loa, Hawaii.
 
 <img src="assets/forecast.png" alt="Measured CO2, the 12-month forecast and its 90% range" width="100%">
 
+**[Try it live](https://sulemanliaqat17-maker-time-series-forecasting-app-h5bpp8.streamlit.app)**. If it is asleep, press the button and give it a minute to wake up.
+
 ## Results
 
 Every forecast uses only the past. Models were compared on earlier years, then scored on 48 later forecasts:
